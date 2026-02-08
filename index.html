@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=430, height=932, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>💗</title>
+
+  <!-- Fancy fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --pink: #ff86c8;
+    }
+
+    body {
+      margin: 0;
+      background: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    #app {
+      width: 430px;
+      height: 932px;
+      position: relative;
+      background: black;
+      overflow: hidden;
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Falling hearts */
+    .heart {
+      position: absolute;
+      top: -20px;
+      font-size: 16px;
+      animation: fall linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(980px) rotate(360deg);
+      }
+    }
+
+    /* Screens */
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 2.5s ease;
+    }
+
+    .screen.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .main-text {
+      font-size: 2.2rem;
+      color: var(--pink);
+      text-align: center;
+      text-shadow: 0 0 15px rgba(255,134,200,0.7);
+      margin-bottom: 50px;
+      animation: glow 4s ease-in-out infinite;
+    }
+
+    @keyframes glow {
+      0%,100% { text-shadow: 0 0 10px rgba(255,134,200,0.6); }
+      50% { text-shadow: 0 0 25px rgba(255,134,200,1); }
+    }
+
+    .buttons {
+      display: flex;
+      gap: 30px;
+    }
+
+    button {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      padding: 12px 26px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      background: transparent;
+      color: var(--pink);
+      border: 1px solid var(--pink);
+      box-shadow: 0 0 10px rgba(255,134,200,0.5);
+      transition: transform 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    /* YES screen */
+    #yesHeart {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at center, rgba(255,100,150,0.4), transparent 60%);
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    #typingText {
+      font-size: 2rem;
+      color: var(--pink);
+      text-align: center;
+      text-shadow: 0 0 20px rgba(255,134,200,0.8);
+      margin-top: 100px;
+    }
+
+    /* iPhone NO screen */
+    .small-text {
+      font-size: 1.4rem;
+      color: var(--pink);
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    /* Broken heart screen */
+    .broken {
+      font-size: 3rem;
+      animation: shake 1.2s infinite;
+    }
+
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      50% { transform: translateX(-5px); }
+    }
+
+  </style>
+</head>
+
+<body>
+<div id="app">
+
+  <!-- Proposal -->
+  <div id="proposal" class="screen active">
+    <div class="main-text">Will you be my Valentine 💗</div>
+    <div class="buttons">
+      <button id="yesBtn">Yes</button>
+      <button id="noBtn">No</button>
+    </div>
+  </div>
+
+  <!-- YES -->
+  <div id="yesScreen" class="screen">
+    <div id="yesHeart"></div>
+    <div id="typingText"></div>
+  </div>
+
+  <!-- iPhone NO confirmation -->
+  <div id="iphoneNo" class="screen">
+    <div class="main-text">Итгэлтэй байна уу?</div>
+    <div class="small-text">Чамайг зөндөө их баярлуулана шүү дээ.</div>
+    <div class="buttons">
+      <button id="itgeltei">Итгэлтэй байна</button>
+      <button id="ugui">Үгүй</button>
+    </div>
+  </div>
+
+  <!-- Broken heart -->
+  <div id="brokenScreen" class="screen">
+    <div class="broken">💔</div>
+    <div class="main-text">Зозоо.......</div>
+  </div>
+
+</div>
+
+<script>
+  const app = document.getElementById("app");
+  const proposal = document.getElementById("proposal");
+  const yesScreen = document.getElementById("yesScreen");
+  const iphoneNo = document.getElementById("iphoneNo");
+  const brokenScreen = document.getElementById("brokenScreen");
+  const typingText = document.getElementById("typingText");
+
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
+
+  let heartsInterval;
+
+  function startHearts() {
+    heartsInterval = setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = "💗";
+      heart.style.left = Math.random() * 430 + "px";
+      heart.style.animationDuration = 6 + Math.random() * 6 + "s";
+      app.appendChild(heart);
+      setTimeout(() => heart.remove(), 12000);
+    }, 300);
+  }
+
+  function stopHearts() {
+    clearInterval(heartsInterval);
+  }
+
+  startHearts();
+
+  function show(screen) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    screen.classList.add("active");
+  }
+
+  function typeText(text) {
+    typingText.textContent = "";
+    let i = 0;
+    function type() {
+      if (i < text.length) {
+        typingText.textContent += text[i];
+        let delay = text[i] === "…" ? 600 : 120;
+        i++;
+        setTimeout(type, delay);
+      }
+    }
+    type();
+  }
+
+  yesBtn.onclick = () => {
+    stopHearts();
+    show(yesScreen);
+    typeText("Хөөрхөншд миний хайр чинь…\n2 сарын 14-нд уулзъя хайрт минь 💖");
+  };
+
+  // Desktop NO dodge
+  if (!/iPhone/.test(navigator.userAgent)) {
+    noBtn.onmouseover = () => {
+      noBtn.style.position = "absolute";
+      noBtn.style.left = Math.random() * 300 + "px";
+      noBtn.style.top = Math.random() * 500 + "px";
+    };
+  } else {
+    noBtn.onclick = () => show(iphoneNo);
+  }
+
+  document.getElementById("itgeltei").onclick = () => show(brokenScreen);
+  document.getElementById("ugui").onclick = () => show(proposal);
+
+</script>
+</body>
+</html>
