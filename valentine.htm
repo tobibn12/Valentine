@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ===== BASE ===== */
+body {
+  margin: 0;
+  height: 100vh;
+  background: black;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #ff7aa2;
+  font-family: 'Playfair Display', serif;
+}
+
+.screen {
+  position: absolute;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 3s ease-in-out;
+}
+
+.screen.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ===== TEXT ===== */
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-size: 1.4rem;
+  margin-top: 10px;
+}
+
+.glow {
+  text-shadow:
+    0 0 6px rgba(255,122,162,0.6),
+    0 0 14px rgba(255,122,162,0.4),
+    0 0 28px rgba(255,122,162,0.25);
+}
+
+.fade-text {
+  opacity: 0;
+  animation: fadeText 4s ease forwards;
+}
+
+@keyframes fadeText {
+  to { opacity: 1; }
+}
+
+/* ===== BUTTONS ===== */
+button {
+  margin: 14px;
+  padding: 12px 32px;
+  border-radius: 30px;
+  background: transparent;
+  border: 1px solid #ff7aa2;
+  color: #ff7aa2;
+  font-size: 1rem;
+  cursor: pointer;
+  font-family: 'Playfair Display', serif;
+}
+
+button:hover {
+  box-shadow: 0 0 16px #ff7aa2;
+}
+
+/* ===== FALLING HEARTS ===== */
+.heart {
+  position: fixed;
+  top: -20px;
+  animation: fall 7s linear;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(50vh) rotate(180deg); }
+  100% { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* ===== BIG HEART ===== */
+#bigHeart {
+  position: fixed;
+  font-size: 38vw;
+  opacity: 0.08;
+  display: none;
+  animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+/* ===== BROKEN HEART ===== */
+#brokenHeart {
+  font-size: 34vw;
+  opacity: 0.12;
+}
+</style>
+</head>
+
+<body>
+
+<div id="bigHeart">💗</div>
+
+<!-- PROPOSAL -->
+<div class="screen active" id="proposal">
+  <h1 class="glow fade-text">Dear Enkhjin</h1>
+  <h2 class="glow fade-text">Will you be my Valentine 💗</h2>
+  <button onclick="yes()">Yes</button>
+  <button id="noBtn" onclick="no()">No</button>
+</div>
+
+<!-- YES -->
+<div class="screen" id="yesScreen">
+  <h1 class="glow" id="yes1"></h1>
+  <h2 class="glow" id="yes2"></h2>
+  <h2 class="glow" id="yes3"></h2>
+</div>
+
+<!-- iPHONE NO -->
+<div class="screen" id="noPhone">
+  <h1 class="glow fade-text">Итгэлтэй байна уу?</h1>
+  <h2 class="glow fade-text">Чамайг зөндөө их баярлуулана шүү дээ.</h2>
+  <button onclick="trust()">Итгэлтэй байна</button>
+  <button onclick="doubt()">Үгүй</button>
+</div>
+
+<div class="screen" id="brokenScreen">
+  <div id="brokenHeart">💔</div>
+  <h1 class="glow fade-text">Зозоо.......</h1>
+</div>
+
+<div class="screen" id="retry">
+  <h1 class="glow fade-text">За тэгвэл ахиад асууя</h1>
+  <button onclick="go('proposal')">Заа</button>
+</div>
+
+<script>
+/* ===== UTIL ===== */
+const isTouch = 'ontouchstart' in window;
+const noBtn = document.getElementById("noBtn");
+
+function go(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+/* ===== HEARTS ===== */
+let heartInterval = setInterval(() => {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerText = "💗";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.fontSize = 12 + Math.random() * 16 + "px";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 7000);
+}, 140);
+
+/* ===== TYPING ===== */
+function typeText(el, text, speed) {
+  el.innerHTML = "";
+  let i = 0;
+  const t = setInterval(() => {
+    el.innerHTML += text[i++];
+    if (i >= text.length) clearInterval(t);
+  }, speed);
+}
+
+/* ===== YES ===== */
+function yes() {
+  clearInterval(heartInterval);
+  document.querySelectorAll('.heart').forEach(h => h.remove());
+  document.getElementById("bigHeart").style.display = "block";
+
+  go("yesScreen");
+
+  setTimeout(() => typeText(yes1, "Хөөрхөншд миний хайр чинь", 80), 800);
+  setTimeout(() => typeText(yes2, "2 сарын 14-нд уулзъя хайрт минь", 70), 3800);
+  setTimeout(() => typeText(yes3, "Хязгааргүй их хайртайшүү Энхжээээн 💗", 60), 7200);
+}
+
+/* ===== NO ===== */
+function no() {
+  if (isTouch) go("noPhone");
+}
+
+/* Laptop NO dodge */
+if (!isTouch) {
+  noBtn.addEventListener("mouseenter", () => {
+    noBtn.style.position = "fixed";
+    noBtn.style.left = Math.random() * (innerWidth - 120) + "px";
+    noBtn.style.top = Math.random() * (innerHeight - 60) + "px";
+  });
+}
+
+/* iPhone NO flow */
+function trust() { go("brokenScreen"); }
+function doubt() { go("retry"); }
+</script>
+
+</body>
+</html>
